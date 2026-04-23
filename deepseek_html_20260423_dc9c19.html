@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cinema Lumière — Escolha sua experiência</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="glass-nav">
+    <div class="nav-container">
+        <div class="logo">Cinema Lumière <span>— 4K Dolby Vision</span></div>
+        <div class="user-greeting" id="userGreeting">
+            <i class="fas fa-user-circle"></i> <span id="userNameDisplay">Convidado</span>
+            <button class="btn-outline-light" id="openRegisterBtn"><i class="fas fa-pen"></i> Cadastro</button>
+        </div>
+    </div>
+</div>
+
+<main class="container">
+    <div class="hero">
+        <h1>Escolha seu assento.</h1>
+        <p>Som, imagem e conforto · Tela gigante · Como num palco.</p>
+    </div>
+
+    <div class="movie-selector">
+        <div class="movie-info">
+            <div class="movie-poster"><i class="fas fa-film"></i></div>
+            <div>
+                <strong>Filme em cartaz</strong><br>
+                <span id="selectedMovieTitle">Duna: Parte Dois</span>
+            </div>
+        </div>
+        <select id="movieSelect">
+            <option value="Duna: Parte Dois" data-price="32">Duna: Parte Dois — R$ 32,00</option>
+            <option value="Deadpool 3" data-price="35">Deadpool 3 — R$ 35,00</option>
+            <option value="Divertida Mente 2" data-price="28">Divertida Mente 2 — R$ 28,00</option>
+            <option value="Oppenheimer (IMAX)" data-price="45">Oppenheimer (IMAX) — R$ 45,00</option>
+        </select>
+    </div>
+
+    <div class="screen"><i class="fas fa-tv"></i> TELA GIGANTE · Dolby Atmos</div>
+
+    <div class="seats-container" id="seatsMap"></div>
+
+    <div class="legend">
+        <div class="legend-item"><div class="badge" style="background:#2c2c2e;"></div> Disponível</div>
+        <div class="legend-item"><div class="badge" style="background:#0071e3;"></div> Selecionada</div>
+        <div class="legend-item"><div class="badge" style="background:#1a1a1c;"></div> Ocupada</div>
+    </div>
+
+    <div class="summary-card">
+        <h3><i class="fas fa-ticket-alt"></i> Seu pedido</h3>
+        <div><strong>Filme:</strong> <span id="reviewMovie">Duna: Parte Dois</span></div>
+        <div><strong>Cadeiras selecionadas:</strong> <span id="selectedSeatsList">Nenhuma</span></div>
+        <div><strong>Preço unitário:</strong> R$ <span id="unitPrice">32.00</span></div>
+        <div class="total-price">Total: R$ <span id="totalAmount">0.00</span></div>
+
+        <div style="margin: 1rem 0;">
+            <h4>Método de pagamento</h4>
+            <div class="payment-methods" id="paymentMethods">
+                <div class="method active" data-method="credit"><i class="fab fa-cc-visa"></i> Cartão Crédito</div>
+                <div class="method" data-method="debit"><i class="fab fa-cc-mastercard"></i> Débito</div>
+                <div class="method" data-method="pix"><i class="fas fa-qrcode"></i> Pix</div>
+                <div class="method" data-method="applepay"><i class="fab fa-apple"></i> Apple Pay</div>
+            </div>
+        </div>
+
+        <button class="btn-primary" id="finalizeBtn" style="width:100%;"><i class="fas fa-check-circle"></i> Confirmar reserva</button>
+    </div>
+</main>
+
+<div id="registerModal" class="modal">
+    <div class="modal-card">
+        <button class="close-modal" id="closeModalBtn">&times;</button>
+        <h2 style="margin-top:0;">Criar conta rápida</h2>
+        <p style="color:#86868b;">Identifique-se para prosseguir</p>
+        <form id="registerForm">
+            <input type="text" id="regName" placeholder="Seu nome completo" class="input-modern" style="margin: 12px 0;" required>
+            <input type="email" id="regEmail" placeholder="E-mail" class="input-modern" style="margin: 12px 0;" required>
+            <button type="submit" class="btn-primary" style="width:100%; margin-top:8px;"><i class="fas fa-user-plus"></i> Finalizar cadastro</button>
+        </form>
+        <p style="font-size:0.7rem; margin-top:1rem;">Ao continuar, você aceita os Termos Lumiére.</p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

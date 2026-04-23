@@ -1,0 +1,358 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #f5f5f7;
+    scroll-behavior: smooth;
+}
+
+.glass-nav {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #A1A1B0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.logo span {
+    font-weight: 300;
+    font-size: 1rem;
+    color: #86868b;
+}
+
+.user-greeting {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.08);
+    padding: 8px 16px;
+    border-radius: 40px;
+    backdrop-filter: blur(4px);
+}
+
+.btn-outline-light {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 980px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.8rem;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.8);
+}
+
+.btn-primary {
+    background: #0071e3;
+    border: none;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 980px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.btn-primary:hover {
+    background: #0077ed;
+    transform: scale(1.01);
+}
+
+.container {
+    max-width: 1300px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.hero {
+    text-align: center;
+    padding: 3rem 0 2rem;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 600;
+    letter-spacing: -1px;
+    background: linear-gradient(120deg, #fff, #b0b3c0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: #86868b;
+    margin-top: 0.5rem;
+}
+
+.movie-selector {
+    background: #1c1c1e;
+    border-radius: 28px;
+    padding: 1.2rem 1.8rem;
+    margin: 2rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 0.5px solid rgba(255,255,255,0.1);
+}
+
+.movie-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.movie-poster {
+    width: 60px;
+    height: 80px;
+    background: #2c2c2e;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+select {
+    background: #2c2c2e;
+    border: 1px solid #3a3a3c;
+    padding: 10px 16px;
+    border-radius: 30px;
+    color: white;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    outline: none;
+}
+
+.screen {
+    background: #1c1c1e;
+    text-align: center;
+    padding: 0.8rem;
+    margin: 1.5rem 0 2rem;
+    border-radius: 20px;
+    letter-spacing: 4px;
+    font-weight: 500;
+    color: #98989e;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.seats-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.seat-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.row-label {
+    font-weight: 500;
+    color: #98989e;
+    margin-bottom: 6px;
+}
+
+.seats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.seat {
+    width: 44px;
+    height: 44px;
+    background: #2c2c2e;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.seat.available:hover {
+    background: #3a3a3c;
+    transform: scale(1.02);
+}
+
+.seat.selected {
+    background: #0071e3;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,113,227,0.3);
+    border-color: transparent;
+}
+
+.seat.unavailable {
+    background: #1a1a1c;
+    color: #555;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.legend {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+}
+
+.badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+}
+
+.summary-card {
+    background: #1c1c1e;
+    border-radius: 28px;
+    padding: 1.8rem;
+    margin: 2rem 0;
+    backdrop-filter: blur(10px);
+}
+
+.payment-methods {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1.2rem 0;
+}
+
+.method {
+    background: #2c2c2e;
+    padding: 10px 18px;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.method.active {
+    background: #0071e3;
+    border-color: #fff;
+    box-shadow: 0 0 8px rgba(0,113,227,0.5);
+}
+
+.total-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+}
+
+.input-modern {
+    background: #2c2c2e;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 30px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    max-width: 280px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-modern:focus {
+    background: #3a3a3c;
+    box-shadow: 0 0 0 2px #0071e3;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-card {
+    background: #1c1c1e;
+    border-radius: 48px;
+    padding: 2rem;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    float: right;
+    cursor: pointer;
+}
+
+@media (max-width: 780px) {
+    .seat {
+        width: 36px;
+        height: 36px;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
